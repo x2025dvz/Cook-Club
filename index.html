@@ -3,91 +3,383 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>YourStartup</title>
-  <meta name="description" content="A student startup prototype for BSAD 281.">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Cook Club — good food, less guesswork</title>
+  <meta name="description" content="Find recipes for the ingredients you have, share your favourites, and make cooking a little more social with Cook Club.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-  <!-- =========================================================
-       HEADER: logo text + navigation.
-       Each link points to a "view" further down the page (#home, #explore, #about).
-       ========================================================= -->
   <header class="site-header">
-    <a class="brand" href="#home" id="brand-name">YourStartup</a>
-    <nav aria-label="Main">
+    <a class="brand" href="#home" id="brand-name"><span class="brand-mark" aria-hidden="true">c</span> cook club</a>
+    <nav aria-label="Main navigation">
       <a href="#home">Home</a>
-      <a href="#explore">Explore</a>
-      <a href="#about">About</a>
+      <a href="#explore">Find recipes</a>
+      <a href="#saved">Saved recipes</a>
+      <a href="#friends">Friends</a>
+      <a href="#share">Share a recipe</a>
+      <a href="#community">Your club</a>
     </nav>
   </header>
 
   <main>
+    <p class="toast" id="site-toast" role="status" aria-live="polite" aria-atomic="true" hidden></p>
 
-    <!-- =======================================================
-         VIEW 1: HOME — what you do, for whom, and why it matters.
-         ======================================================= -->
     <section id="home" data-view>
       <div class="hero">
-        <p class="eyebrow">Prototype</p>
-        <h1 id="tagline">One sentence that says what your startup does.</h1>
-        <p class="lead" id="pitch">
-          Who is your customer, what problem do they have, and why is your
-          solution better than what they use today?
-        </p>
-        <a class="button" href="#explore">See it in action</a>
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true">✳</span> A little inspiration for what's in your kitchen</p>
+          <h1 id="tagline">Make something lovely with what you already have.</h1>
+          <p class="lead" id="pitch">Find recipes by ingredients, time, and the appliances in your kitchen. Cook, share, and swap inspiration with your community.</p>
+          <a class="button" href="#explore">Find my next meal <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#share">Have a recipe to share? <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="hero-art">
+          <img class="hero-image is-active" src="assets/recipes/squash-soup.jpg" alt="A bowl of golden squash soup topped with pumpkin seeds" fetchpriority="high" aria-hidden="false">
+          <img class="hero-image" src="assets/recipes/bean-dish.jpg" alt="" aria-hidden="true">
+          <figcaption class="art-label">A good meal<br>starts right here.</figcaption>
+        </figure>
       </div>
 
-      <div class="steps">
-        <div class="card">
-          <h2>1. Step one</h2>
-          <p>Describe the first thing a customer does.</p>
+      <section class="intro-section" aria-labelledby="how-title">
+        <div class="section-heading">
+          <p class="eyebrow">Good food, less guesswork</p>
+          <h2 id="how-title">Your kitchen is already full of possibilities.</h2>
         </div>
-        <div class="card">
-          <h2>2. Step two</h2>
-          <p>Describe what happens next.</p>
+        <div class="steps">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Start with what you have</h3>
+            <p>Add a few ingredients from your fridge or pantry and find recipes that put them to work.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Make it fit your day</h3>
+            <p>Filter by cook time, the appliances you own, and ingredients you need to avoid.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Cook, share, repeat</h3>
+            <p>Save favourites, share your own recipes, and celebrate the cooks who inspire you.</p>
+          </article>
         </div>
-        <div class="card">
-          <h2>3. Step three</h2>
-          <p>Describe the result the customer gets.</p>
-        </div>
-      </div>
+      </section>
+
+      <aside class="home-note">
+        <span aria-hidden="true">✳</span>
+        <p>Good things happen when everyone brings a little something to the table.</p>
+        <a href="#community">Meet your club <span aria-hidden="true">→</span></a>
+      </aside>
     </section>
 
-    <!-- =======================================================
-         VIEW 2: EXPLORE — a list built from the fake data in data.js.
-         ======================================================= -->
     <section id="explore" data-view hidden>
-      <h1>Explore</h1>
-      <p class="muted">These examples are fake. They come from <code>data.js</code>.</p>
+      <div class="page-heading">
+        <p class="eyebrow">The fridge-to-table edit</p>
+        <h1>Find your next favourite.</h1>
+        <p>Tell us what you have. We'll help you figure out what to make.</p>
+      </div>
 
-      <label class="search">
-        <span>Search</span>
-        <input type="search" id="search-box" placeholder="Type to filter…">
-      </label>
+      <form class="filter-panel" id="filter-form">
+        <label class="filter-field ingredients-field" for="ingredients-filter">
+          <span>What's in your kitchen?</span>
+          <input type="text" id="ingredients-filter" placeholder="Try tomatoes, eggs, spinach…" autocomplete="off">
+          <small>Separate with commas · matches any ingredient</small>
+        </label>
+        <label class="filter-field" for="search-box">
+          <span>Recipe name or mood</span>
+          <input type="search" id="search-box" placeholder="e.g. cosy, pasta">
+        </label>
+        <details class="filter-field multi-filter" id="meal-type-filter">
+          <summary><span>Meal time</span><span class="filter-selection">Any meal</span></summary>
+          <div class="filter-options" role="group" aria-label="Choose one or more meal times">
+            <label><input type="checkbox" name="meal-type-filter" value="breakfast"> Breakfast</label>
+            <label><input type="checkbox" name="meal-type-filter" value="lunch"> Lunch</label>
+            <label><input type="checkbox" name="meal-type-filter" value="dinner"> Dinner</label>
+            <label><input type="checkbox" name="meal-type-filter" value="snacks"> Snacks</label>
+          </div>
+        </details>
+        <details class="filter-field multi-filter" id="time-filter">
+          <summary><span>Ready in</span><span class="filter-selection">Any time</span></summary>
+          <div class="filter-options" role="group" aria-label="Choose one or more cooking times">
+            <label><input type="checkbox" name="time-range" value="0-15"> 15 min or less</label>
+            <label><input type="checkbox" name="time-range" value="16-30"> 16–30 min</label>
+            <label><input type="checkbox" name="time-range" value="31-45"> 31–45 min</label>
+            <label><input type="checkbox" name="time-range" value="46-60"> 46–60 min</label>
+            <label><input type="checkbox" name="time-range" value="61-999"> Over 60 min</label>
+          </div>
+        </details>
+        <details class="filter-field multi-filter" id="appliance-filter">
+          <summary><span>Appliances</span><span class="filter-selection">Any appliance</span></summary>
+          <div class="filter-options" role="group" aria-label="Choose one or more appliances">
+            <label><input type="checkbox" name="appliance" value="oven"> Oven</label>
+            <label><input type="checkbox" name="appliance" value="stovetop"> Stovetop</label>
+            <label><input type="checkbox" name="appliance" value="air fryer"> Air fryer</label>
+            <label><input type="checkbox" name="appliance" value="slow cooker"> Slow cooker</label>
+            <label><input type="checkbox" name="appliance" value="blender"> Blender</label>
+          </div>
+        </details>
+        <details class="filter-field multi-filter" id="difficulty-filter">
+          <summary><span>Difficulty</span><span class="filter-selection">Any level</span></summary>
+          <div class="filter-options" role="group" aria-label="Choose one or more difficulty levels">
+            <label><input type="checkbox" name="difficulty" value="Easy"> Easy</label>
+            <label><input type="checkbox" name="difficulty" value="Intermediate"> Intermediate</label>
+            <label><input type="checkbox" name="difficulty" value="Advanced"> Advanced</label>
+            <label><input type="checkbox" name="difficulty" value="Expert"> Expert</label>
+          </div>
+        </details>
+        <details class="filter-field multi-filter" id="allergy-filter">
+          <summary><span>Allergies to avoid</span><span class="filter-selection">None selected</span></summary>
+          <div class="filter-options" role="group" aria-label="Exclude recipes containing these allergens">
+            <label><input type="checkbox" name="allergy" value="milk"> Milk / dairy</label>
+            <label><input type="checkbox" name="allergy" value="egg"> Eggs</label>
+            <label><input type="checkbox" name="allergy" value="wheat"> Wheat / gluten</label>
+            <label><input type="checkbox" name="allergy" value="soy"> Soy</label>
+            <label><input type="checkbox" name="allergy" value="peanut"> Peanuts</label>
+            <label><input type="checkbox" name="allergy" value="tree-nut"> Tree nuts</label>
+            <label><input type="checkbox" name="allergy" value="sesame"> Sesame</label>
+            <label><input type="checkbox" name="allergy" value="fish"> Fish</label>
+            <label><input type="checkbox" name="allergy" value="shellfish"> Shellfish</label>
+          </div>
+        </details>
+        <label class="filter-field" for="allergens-filter">
+          <span>Other ingredients to avoid</span>
+          <input type="text" id="allergens-filter" placeholder="e.g. mustard, avocado" autocomplete="off">
+          <small>Separate ingredients with commas</small>
+        </label>
+      </form>
+      <p class="allergy-disclaimer">Allergy information is based on listed ingredients only. Always check product labels and cross-contact risks; this prototype cannot guarantee a recipe is allergen-safe.</p>
 
-      <p class="muted" id="saved-count"></p>
+      <div class="results-heading">
+        <p class="muted" id="saved-count" role="status" aria-live="polite"></p>
+        <button class="clear-filters" id="clear-filters" type="button">Clear filters</button>
+      </div>
       <div class="grid" id="listing-grid"></div>
-      <p class="empty" id="empty-message" hidden>Nothing matches your search.</p>
+      <div class="empty-state" id="empty-message" hidden>
+        <span aria-hidden="true">◡̈</span>
+        <h2>No recipes in this little corner yet.</h2>
+        <p>Try a different ingredient or loosen a filter to see more ideas.</p>
+      </div>
     </section>
 
-    <!-- =======================================================
-         VIEW 3: ABOUT — your team and your story.
-         ======================================================= -->
-    <section id="about" data-view hidden>
-      <h1>About us</h1>
-      <p>Tell the story of why your team started this company.</p>
-      <p>Use first names only, or no names at all — this site is public.</p>
+    <section id="saved" data-view hidden>
+      <div class="page-heading">
+        <p class="eyebrow">Your personal recipe board</p>
+        <h1>Saved for a hungry day.</h1>
+        <p>All the recipes you've bookmarked, gathered in one place.</p>
+      </div>
+      <p class="muted saved-status" id="saved-status" role="status" aria-live="polite" tabindex="-1"></p>
+      <div class="grid" id="saved-grid"></div>
+      <div class="empty-state" id="saved-empty" hidden>
+        <span aria-hidden="true">♡</span>
+        <h2>Your recipe board is ready when you are.</h2>
+        <p>Save a recipe you love and it will be waiting here.</p>
+        <a class="button" href="#explore">Explore recipes <span aria-hidden="true">→</span></a>
+      </div>
     </section>
 
+    <section id="friends" data-view hidden>
+      <div class="page-heading">
+        <p class="eyebrow">Good food is better together</p>
+        <h1>Your cooking friends.</h1>
+        <p>Meet the cooks in your demo club, see what they've been making, and pass along a recipe to try.</p>
+      </div>
+      <div class="friend-grid" id="friend-grid" aria-label="Friends"></div>
+      <section class="friend-profile" id="friend-profile" aria-labelledby="friend-profile-name" hidden>
+        <button class="text-button friend-back-button" id="friend-back" type="button">← All friends</button>
+        <div class="friend-profile-heading" id="friend-profile-heading"></div>
+        <div class="friend-profile-columns">
+          <section class="card friend-dishes-card" aria-labelledby="friend-dishes-title">
+            <h2 id="friend-dishes-title">Recent dishes</h2>
+            <p class="muted">A little look at what they've been cooking lately.</p>
+            <div class="friend-dishes-grid" id="friend-dishes"></div>
+          </section>
+          <aside class="card friend-share-card">
+            <h2>Share a recipe</h2>
+            <p class="muted" id="friend-share-prompt"></p>
+            <form class="friend-share-form" id="friend-share-form">
+              <label for="friend-recipe-select">Choose a recipe</label>
+              <select id="friend-recipe-select" required></select>
+              <button class="button" type="submit">Share with friend <span aria-hidden="true">→</span></button>
+              <p class="form-feedback" id="friend-share-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <h3 class="shared-recipes-title">Recipes you've shared</h3>
+            <ul class="friend-shared-list" id="friend-shared-list"></ul>
+          </aside>
+        </div>
+      </section>
+    </section>
+
+    <section id="share" data-view hidden>
+      <div class="page-heading">
+        <p class="eyebrow">Pass it around</p>
+        <h1>Every kitchen has a keeper.</h1>
+        <p>Share a recipe you love so someone else can make it their own. Your recipe is saved on this device for this prototype.</p>
+      </div>
+      <form class="recipe-form card" id="recipe-form">
+        <label for="recipe-name">Recipe name</label>
+        <input id="recipe-name" name="name" required maxlength="70" placeholder="e.g. Sunday lemon pasta">
+
+        <label for="recipe-description">A little about it</label>
+        <textarea id="recipe-description" name="description" required maxlength="220" rows="3" placeholder="What makes this one worth sharing?"></textarea>
+
+        <label for="recipe-ingredients">Ingredients</label>
+        <input id="recipe-ingredients" name="ingredients" required placeholder="Use commas between ingredients">
+
+        <fieldset class="meal-type-fieldset">
+          <legend>Meal time <span class="optional-label">Choose all that fit</span></legend>
+          <div class="meal-type-options">
+            <label><input type="checkbox" name="mealTypes" value="breakfast"> Breakfast</label>
+            <label><input type="checkbox" name="mealTypes" value="lunch"> Lunch</label>
+            <label><input type="checkbox" name="mealTypes" value="dinner" checked> Dinner</label>
+            <label><input type="checkbox" name="mealTypes" value="snacks"> Snacks</label>
+          </div>
+        </fieldset>
+
+        <label for="recipe-difficulty">Cooking difficulty</label>
+        <select id="recipe-difficulty" name="difficulty" required>
+          <option value="Easy">Easy · 5 points</option>
+          <option value="Intermediate" selected>Intermediate · 10 points</option>
+          <option value="Advanced">Advanced · 20 points</option>
+          <option value="Expert">Expert · 30 points</option>
+        </select>
+
+        <label for="recipe-steps">Preparing &amp; cooking steps <span class="optional-label">Optional</span></label>
+        <textarea id="recipe-steps" name="steps" rows="5" placeholder="Add one step per line, for example:&#10;Preheat the oven to 200°C.&#10;Toss the vegetables with olive oil.&#10;Roast until golden and tender."></textarea>
+        <small class="field-hint">Add step-by-step directions so other cooks can follow along. You can leave this blank.</small>
+
+        <label for="recipe-photo">Recipe photo <span class="optional-label">Optional</span></label>
+        <input id="recipe-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+        <small class="field-hint">Choose a JPG, PNG, or WebP image. It is resized and stored only in this browser.</small>
+        <img class="recipe-photo-preview" id="recipe-photo-preview" alt="Preview of your recipe photo" hidden>
+
+        <div class="form-row">
+          <label for="recipe-time">Cook time
+            <select id="recipe-time" name="time" required>
+              <option value="15">15 minutes</option>
+              <option value="20">20 minutes</option>
+              <option value="30" selected>30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60">60 minutes</option>
+              <option value="90">90 minutes</option>
+              <option value="120">2 hours</option>
+              <option value="240">4 hours</option>
+            </select>
+          </label>
+          <label for="recipe-appliance">Main appliance
+            <select id="recipe-appliance" name="appliance" required>
+              <option value="stovetop">Stovetop</option>
+              <option value="oven">Oven</option>
+              <option value="air fryer">Air fryer</option>
+              <option value="slow cooker">Slow cooker</option>
+              <option value="blender">Blender</option>
+            </select>
+          </label>
+        </div>
+        <button class="button" type="submit">Share recipe <span aria-hidden="true">→</span></button>
+        <p class="form-feedback" id="recipe-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="community" data-view hidden>
+      <div class="page-heading">
+        <p class="eyebrow">Your Cook Club, your way</p>
+        <h1>A little love goes a long way.</h1>
+        <p>Keep track of what you've cooked, level up your kitchen skills, and celebrate the ways you help the club.</p>
+      </div>
+      <div class="community-summary">
+        <article class="points-card">
+          <span class="points-icon" id="rank-icon" aria-hidden="true">🥄</span>
+          <p class="eyebrow">Your Cook Club rank</p>
+          <h2 class="rank-name" id="rank-name">Little Spoon</h2>
+          <p class="points-number" id="points-total">0</p>
+          <p class="points-label">Club Points</p>
+          <div class="rank-progress-track" id="rank-progress-track" role="progressbar" aria-label="Progress to next Cook Club rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="rank-progress-fill" id="rank-progress-fill"></span>
+          </div>
+          <p class="rank-next" id="rank-next"></p>
+        </article>
+        <article class="card history-card">
+          <h2>Your cooking history</h2>
+          <p class="muted">A little reminder of the good things you've made.</p>
+          <ul id="cooking-history" class="activity-list"></ul>
+        </article>
+      </div>
+
+      <section class="gamification-section" aria-labelledby="rank-list-title">
+        <div class="section-heading compact-heading">
+          <p class="eyebrow">Keep stirring things up</p>
+          <h2 id="rank-list-title">The Cook Club ranks</h2>
+        </div>
+        <div class="rank-list" id="rank-list"></div>
+      </section>
+
+      <section class="gamification-section achievements-section" aria-labelledby="achievements-title">
+        <div class="section-heading compact-heading">
+          <p class="eyebrow">Little milestones, big flavour</p>
+          <h2 id="achievements-title">Your achievements</h2>
+          <p class="muted" id="achievement-progress"></p>
+        </div>
+        <div class="achievement-grid" id="achievement-grid"></div>
+      </section>
+
+      <div class="community-columns">
+        <form class="recipe-form card review-form" id="review-form">
+          <h2>Leave a little love</h2>
+          <p class="muted">A helpful review can make someone's next meal.</p>
+          <label for="review-recipe">Recipe</label>
+          <select id="review-recipe" required></select>
+          <label for="review-rating">Your rating</label>
+          <select id="review-rating" required>
+            <option value="5">★★★★★ — Loved it</option>
+            <option value="4">★★★★☆ — Really good</option>
+            <option value="3">★★★☆☆ — Good</option>
+            <option value="2">★★☆☆☆ — Could be better</option>
+            <option value="1">★☆☆☆☆ — Not for me</option>
+          </select>
+          <label for="review-text">Your review</label>
+          <textarea id="review-text" required maxlength="240" rows="3" placeholder="What should another cook know?"></textarea>
+          <button class="button" type="submit">Post review</button>
+          <p class="form-feedback" id="review-feedback" role="status" aria-live="polite"></p>
+        </form>
+        <article class="card reviews-card">
+          <h2>Notes from the club</h2>
+          <p class="muted">Recent words from cooks in our community.</p>
+          <ul id="review-list" class="review-list"></ul>
+        </article>
+      </div>
+    </section>
   </main>
 
-  <!-- Keep this footer. Your site must say it is a student project. -->
   <footer class="site-footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">c</span> cook club</a>
     <p>Student prototype for BSAD 281 at St. Francis Xavier University. Not a real company — all data is fictional.</p>
   </footer>
 
-  <!-- Scripts load in this order: data first, then the code that uses it. -->
+  <dialog class="recipe-dialog" id="recipe-dialog" aria-labelledby="dialog-recipe-name">
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Close recipe">×</button>
+    <article class="recipe-detail">
+      <img class="recipe-detail-image" id="dialog-recipe-image" alt="">
+      <div class="recipe-detail-copy">
+        <p class="eyebrow" id="dialog-recipe-category"></p>
+        <h2 id="dialog-recipe-name"></h2>
+        <p class="recipe-detail-description" id="dialog-recipe-description"></p>
+        <div class="recipe-meta" id="dialog-recipe-meta"></div>
+        <section>
+          <h3>Ingredients</h3>
+          <ul class="detail-ingredients" id="dialog-recipe-ingredients"></ul>
+        </section>
+        <section>
+          <h3>Preparing &amp; cooking</h3>
+          <ol class="detail-steps" id="dialog-recipe-steps"></ol>
+          <p class="muted" id="dialog-no-steps" hidden>The cook hasn't added step-by-step directions yet.</p>
+        </section>
+        <section>
+          <h3>Notes from the club</h3>
+          <ul class="detail-reviews" id="dialog-recipe-reviews"></ul>
+        </section>
+      </div>
+    </article>
+  </dialog>
+
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
